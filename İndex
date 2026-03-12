@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html>
+<head>
+<style>
+    body { font-family: 'Courier New', Courier, monospace; color: black; text-align: center; }
+    
+    .saat-kapsayici {
+        width: 250px; height: 250px; border: 5px solid black;
+        border-radius: 50%; position: relative; margin: 40px auto;
+        background: white;
+    }
+    
+    /* Sayıları daire içine yerleştiren stil */
+    .sayi { 
+        position: absolute; width: 100%; height: 100%; 
+        left: 0; top: 0; text-align: center; font-weight: bold;
+        padding-top: 10px; box-sizing: border-box;
+    }
+    
+    .kol {
+        width: 40%; height: 4px; background: black;
+        position: absolute; top: 50%; left: 50%;
+        transform-origin: 0% 50%;
+        transition: transform 0.8s ease-in-out;
+    }
+</style>
+</head>
+<body>
+
+    <h1>3 / E SINIFI SAAT</h1>
+
+    <div class="saat-kapsayici">
+        <div class="sayi" style="transform: rotate(0deg);">12</div>
+        <div class="sayi" style="transform: rotate(30deg);">1</div>
+        <div class="sayi" style="transform: rotate(60deg);">2</div>
+        <div class="sayi" style="transform: rotate(90deg);">3</div>
+        <div class="sayi" style="transform: rotate(120deg);">4</div>
+        <div class="sayi" style="transform: rotate(150deg);">5</div>
+        <div class="sayi" style="transform: rotate(180deg);">6</div>
+        <div class="sayi" style="transform: rotate(210deg);">7</div>
+        <div class="sayi" style="transform: rotate(240deg);">8</div>
+        <div class="sayi" style="transform: rotate(270deg);">9</div>
+        <div class="sayi" style="transform: rotate(300deg);">10</div>
+        <div class="sayi" style="transform: rotate(330deg);">11</div>
+        
+        <div id="akrep" class="kol" style="width: 25%;"></div>
+        <div id="yelkovan" class="kol" style="width: 35%;"></div>
+    </div>
+
+    <div style="margin-top: 20px;">
+        <button onclick="zamanEkle(60)">+ 1 Dakika</button>
+        <button onclick="zamanEkle(300)">+ 5 Dakika</button>
+        <button onclick="zamanEkle(900)">+ 15 Dakika</button>
+        <button onclick="zamanEkle(1800)">+ 30 Dakika</button>
+        <button onclick="zamanEkle(3600)">+ 1 Saat</button>
+    </div>
+
+    <script>
+        let toplamSaniye = 0;
+        function zamanEkle(sn) {
+            toplamSaniye += sn;
+            let dakika = (toplamSaniye / 60) % 60;
+            let saat = (toplamSaniye / 3600) % 12;
+            
+            document.getElementById("yelkovan").style.transform = `rotate(${((dakika/60)*360)-90}deg)`;
+            document.getElementById("akrep").style.transform = `rotate(${(saat*30)-90}deg)`;
+        }
+    </script>
+</body>
+</html>
